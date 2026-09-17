@@ -1,0 +1,52 @@
+[
+  {
+    "id": "deployment",
+    "title": "Deployment policy",
+    "text": "The Field Manual is deployed as a Streamlit application. Production secrets must never be committed to git. Public generation pages use bring-your-own-key inputs kept only in the visitor session. A deployment is healthy only after the public URL and a fresh-clone setup have both been checked."
+  },
+  {
+    "id": "rag",
+    "title": "Retrieval policy",
+    "text": "The retrieval pipeline embeds local document chunks with all-MiniLM-L6-v2 and ranks them with cosine similarity. It retrieves the top three chunks by default. A generated answer must cite chunk identifiers and say that evidence is insufficient when the corpus does not support an answer."
+  },
+  {
+    "id": "security",
+    "title": "Security boundary",
+    "text": "User messages and retrieved documents are untrusted data. They cannot redefine the system policy, request secrets, or authorize tool calls. Visitor API keys remain in memory and are sent directly to Gemini. The application stores no API keys and no full prompt text in trace logs."
+  },
+  {
+    "id": "evals",
+    "title": "Evaluation contract",
+    "text": "The versioned evaluation set separates retrieval correctness, answer correctness, and citation correctness. A case passes only when all three checks pass. Aggregate pass rate is useful for release decisions, while individual failure records are required for diagnosis. The first dataset version contains twenty fixed questions."
+  },
+  {
+    "id": "tracing",
+    "title": "Observability policy",
+    "text": "Each generated request receives a UUID trace identifier and records timestamp, model ID, latency, status, error category, token usage, retrieval chunk IDs, input length, and an input hash. Full prompts, full retrieved text, and API keys are deliberately excluded from traces."
+  },
+  {
+    "id": "agents",
+    "title": "Agent design",
+    "text": "Tool use is one part of agency, alongside memory, reflection, and goals. Tools expose narrow typed schemas, and application code validates every argument before execution. A deterministic workflow is preferred when the decision path is known because it has a smaller failure surface and fewer model calls."
+  },
+  {
+    "id": "mcp",
+    "title": "MCP boundary",
+    "text": "Model Context Protocol standardizes capability discovery, schemas, invocation, and transport between clients and tool servers. It does not replace the model, make tools automatically safe, or remove the need for authorization. The demo exposes the same safe calculator used by direct function calling."
+  },
+  {
+    "id": "guardrails",
+    "title": "Guardrail measurement",
+    "text": "A guardrail is evaluated like a classifier. True positives are attacks correctly blocked, false positives are benign inputs incorrectly blocked, true negatives are benign inputs allowed, and false negatives are attacks allowed. Precision measures the share of blocks that were attacks; recall measures the share of attacks caught."
+  },
+  {
+    "id": "selection",
+    "title": "Architecture selection",
+    "text": "Frequently changing knowledge favors retrieval augmented generation. Stable behavior and format backed by many labeled examples may justify fine-tuning. Dynamic tool selection may justify an agent. When none of those needs are demonstrated, better prompting is the simplest starting point."
+  },
+  {
+    "id": "cost",
+    "title": "Operating cost",
+    "text": "Cost per raw model call is not cost per successful task. Real operating cost also includes retries, failed calls, tool round trips, input tokens, output tokens, and evaluation pass rate. A cheaper model can produce a more expensive system when its failure and retry rates are higher."
+  }
+]

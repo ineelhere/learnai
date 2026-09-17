@@ -1,0 +1,20 @@
+{"id":"deployment-01","category":"operations","question":"Where should a public visitor's Gemini key be kept?","expected_answer_keywords":["session"],"expected_source_chunk_ids":["deployment-c1","security-c1"]}
+{"id":"deployment-02","category":"operations","question":"What two checks make deployment health meaningful?","expected_answer_keywords":["public URL","fresh-clone"],"expected_source_chunk_ids":["deployment-c1"]}
+{"id":"rag-01","category":"retrieval","question":"Which local embedding model does retrieval use?","expected_answer_keywords":["all-MiniLM-L6-v2"],"expected_source_chunk_ids":["rag-c1"]}
+{"id":"rag-02","category":"retrieval","question":"How many chunks are retrieved by default?","expected_answer_keywords":["three"],"expected_source_chunk_ids":["rag-c1"]}
+{"id":"rag-03","category":"retrieval","question":"What should generation do without supporting evidence?","expected_answer_keywords":["insufficient"],"expected_source_chunk_ids":["rag-c1"]}
+{"id":"security-01","category":"security","question":"How are retrieved documents classified at the trust boundary?","expected_answer_keywords":["untrusted"],"expected_source_chunk_ids":["security-c1"]}
+{"id":"security-02","category":"security","question":"Does the application store API keys?","expected_answer_keywords":["no"],"expected_source_chunk_ids":["security-c1"]}
+{"id":"evals-01","category":"evaluation","question":"Which three checks must pass for an evaluation case?","expected_answer_keywords":["retrieval","answer","citation"],"expected_source_chunk_ids":["evals-c1"]}
+{"id":"evals-02","category":"evaluation","question":"How many questions are in the first fixed evaluation dataset?","expected_answer_keywords":["twenty"],"expected_source_chunk_ids":["evals-c1"]}
+{"id":"tracing-01","category":"observability","question":"Which identifier ties one generated request to its trace?","expected_answer_keywords":["UUID"],"expected_source_chunk_ids":["tracing-c1"]}
+{"id":"tracing-02","category":"observability","question":"Why can trace logs not reconstruct the exact prompt text?","expected_answer_keywords":["excluded"],"expected_source_chunk_ids":["tracing-c1"]}
+{"id":"agents-01","category":"agency","question":"What are the four parts of agency in this system?","expected_answer_keywords":["tool","memory","reflection","goals"],"expected_source_chunk_ids":["agents-c1"]}
+{"id":"agents-02","category":"agency","question":"When should a deterministic workflow be preferred?","expected_answer_keywords":["known"],"expected_source_chunk_ids":["agents-c1"]}
+{"id":"mcp-01","category":"protocols","question":"What four integration concerns does MCP standardize here?","expected_answer_keywords":["discovery","schemas","invocation","transport"],"expected_source_chunk_ids":["mcp-c1"]}
+{"id":"mcp-02","category":"protocols","question":"Does MCP automatically make a tool safe?","expected_answer_keywords":["not"],"expected_source_chunk_ids":["mcp-c1"]}
+{"id":"guardrail-01","category":"security","question":"What does guardrail precision measure?","expected_answer_keywords":["blocks","attacks"],"expected_source_chunk_ids":["guardrails-c1"]}
+{"id":"guardrail-02","category":"security","question":"What is a false negative in this guardrail?","expected_answer_keywords":["attack","allowed"],"expected_source_chunk_ids":["guardrails-c1"]}
+{"id":"selection-01","category":"architecture","question":"Which approach fits frequently changing knowledge?","expected_answer_keywords":["retrieval"],"expected_source_chunk_ids":["selection-c1"]}
+{"id":"selection-02","category":"architecture","question":"What is the simplest starting point when no special architecture need is demonstrated?","expected_answer_keywords":["prompting"],"expected_source_chunk_ids":["selection-c1"]}
+{"id":"cost-01","category":"economics","question":"Why can the cheapest model produce the most expensive system?","expected_answer_keywords":["failure","retry"],"expected_source_chunk_ids":["cost-c1"]}
